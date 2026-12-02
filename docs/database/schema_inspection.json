@@ -1,0 +1,416 @@
+{
+  "categories": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(60)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [],
+    "indexes": []
+  },
+  "kpi": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "period",
+        "type": "VARCHAR(7)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "metric_name",
+        "type": "VARCHAR(50)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "value",
+        "type": "NUMERIC(16, 4)",
+        "nullable": "True",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "calculated_at",
+        "type": "DATETIME",
+        "nullable": "False",
+        "default": "CURRENT_TIMESTAMP",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": null,
+        "constrained_columns": [
+          "metric_name"
+        ],
+        "referred_schema": null,
+        "referred_table": "metric_settings",
+        "referred_columns": [
+          "metric_name"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      }
+    ],
+    "indexes": []
+  },
+  "metric_settings": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "metric_name",
+        "type": "VARCHAR(50)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "formula",
+        "type": "TEXT",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [],
+    "indexes": []
+  },
+  "products": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(100)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "category_id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "price",
+        "type": "NUMERIC(12, 2)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "description",
+        "type": "VARCHAR(255)",
+        "nullable": "True",
+        "default": "None",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": null,
+        "constrained_columns": [
+          "category_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "categories",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      }
+    ],
+    "indexes": []
+  },
+  "reports": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "report_type",
+        "type": "VARCHAR(30)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "period",
+        "type": "VARCHAR(7)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "file_path",
+        "type": "VARCHAR(255)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "created_by",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": "False",
+        "default": "CURRENT_TIMESTAMP",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": null,
+        "constrained_columns": [
+          "created_by"
+        ],
+        "referred_schema": null,
+        "referred_table": "users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      }
+    ],
+    "indexes": []
+  },
+  "roles": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(30)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [],
+    "indexes": []
+  },
+  "sales": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "sale_date",
+        "type": "DATE",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "revenue",
+        "type": "NUMERIC(12, 2)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "cost",
+        "type": "NUMERIC(12, 2)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "orders_count",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "manager_id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "product_id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": null,
+        "constrained_columns": [
+          "manager_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "users",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      },
+      {
+        "name": null,
+        "constrained_columns": [
+          "product_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "products",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "name": "ix_sales_date",
+        "column_names": [
+          "sale_date"
+        ],
+        "unique": 0,
+        "dialect_options": {}
+      },
+      {
+        "name": "ix_sales_manager_date",
+        "column_names": [
+          "manager_id",
+          "sale_date"
+        ],
+        "unique": 0,
+        "dialect_options": {}
+      }
+    ]
+  },
+  "users": {
+    "columns": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "1"
+      },
+      {
+        "name": "username",
+        "type": "VARCHAR(50)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(100)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "role_id",
+        "type": "INTEGER",
+        "nullable": "False",
+        "default": "None",
+        "primary_key": "0"
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "nullable": "False",
+        "default": "CURRENT_TIMESTAMP",
+        "primary_key": "0"
+      }
+    ],
+    "foreign_keys": [
+      {
+        "name": null,
+        "constrained_columns": [
+          "role_id"
+        ],
+        "referred_schema": null,
+        "referred_table": "roles",
+        "referred_columns": [
+          "id"
+        ],
+        "options": {
+          "ondelete": "RESTRICT"
+        }
+      }
+    ],
+    "indexes": []
+  }
+}

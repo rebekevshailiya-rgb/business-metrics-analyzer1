@@ -1,0 +1,61 @@
+@startuml
+skinparam defaultFontName Arial
+hide circle
+skinparam linetype ortho
+entity roles {
+  PK id
+  name UNIQUE
+}
+entity users {
+  PK id
+  username UNIQUE
+  email UNIQUE
+  password_hash
+  FK role_id
+  created_at
+}
+entity sales {
+  PK id
+  sale_date
+  revenue, cost
+  orders_count > 0
+  FK manager_id
+  FK product_id
+}
+entity products {
+  PK id
+  name, price >= 0
+  FK category_id
+  description (0002)
+}
+entity categories {
+  PK id
+  name UNIQUE
+}
+entity reports {
+  PK id
+  report_type, period
+  file_path
+  FK created_by
+  created_at
+}
+entity metric_settings {
+  PK id
+  metric_name (UQ)
+  formula
+  is_active
+}
+entity kpi {
+  PK id
+  period
+  FK metric_name
+  value, calculated_at
+  UQ(period, metric_name)
+}
+roles ||--o{ users
+users ||--o{ sales
+products ||--o{ sales
+categories ||--o{ products
+users ||--o{ reports
+metric_settings ||--o{ kpi
+@enduml

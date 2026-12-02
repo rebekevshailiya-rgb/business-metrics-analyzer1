@@ -1,0 +1,5 @@
+Current revision: 0002
+No new upgrade operations detected.
+
+Full upgrade/downgrade sequence and rollback with 500 rows: PASS
+See tests/test_migrations.py and test_results.txt.
