@@ -1,2 +1,9 @@
 pandas
 matplotlib
+
+# ПЗ № 5: БД, миграции, данные и тесты
+SQLAlchemy>=2.0,<2.1
+alembic>=1.13,<2
+Faker>=24
+python-dotenv>=1
+pytest>=8

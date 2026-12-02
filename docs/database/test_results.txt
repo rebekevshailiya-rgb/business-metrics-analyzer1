@@ -1,0 +1,34 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ05_Логинов\business-metrics-analyzer\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ05_Илья\business-metrics-analyzer1
+configfile: pytest.ini
+testpaths: tests
+plugins: Faker-40.69.0
+collecting ... collected 22 items
+
+tests/test_integrity.py::test_checks[revenue-value0] PASSED              [  4%]
+tests/test_integrity.py::test_checks[cost-value1] PASSED                 [  9%]
+tests/test_integrity.py::test_checks[orders_count-0] PASSED              [ 13%]
+tests/test_integrity.py::test_foreign_key_is_active PASSED               [ 18%]
+tests/test_integrity.py::test_unique_username PASSED                     [ 22%]
+tests/test_migrations.py::test_upgrade_downgrade_and_metadata PASSED     [ 27%]
+tests/test_queries.py::test_month_filter_and_order PASSED                [ 31%]
+tests/test_queries.py::test_revenue PASSED                               [ 36%]
+tests/test_queries.py::test_join PASSED                                  [ 40%]
+tests/test_queries.py::test_dashboard_weighted_average PASSED            [ 45%]
+tests/test_queries.py::test_grouped_revenue PASSED                       [ 50%]
+tests/test_queries.py::test_empty_period PASSED                          [ 54%]
+tests/test_queries.py::test_december_bounds PASSED                       [ 59%]
+tests/test_queries.py::test_bad_period[2026-00] PASSED                   [ 63%]
+tests/test_queries.py::test_bad_period[2026-13] PASSED                   [ 68%]
+tests/test_queries.py::test_bad_period[2026-1] PASSED                    [ 72%]
+tests/test_queries.py::test_bad_period[\u044f\u043d\u0432\u0430\u0440\u044c] PASSED [ 77%]
+tests/test_queries.py::test_bad_period[2026-01-01] PASSED                [ 81%]
+tests/test_seed.py::test_seed_counts PASSED                              [ 86%]
+tests/test_seed.py::test_seed_reproducible_after_reset PASSED            [ 90%]
+tests/test_seed.py::test_repeat_requires_explicit_reset PASSED           [ 95%]
+tests/test_seed.py::test_sales_belong_to_managers PASSED                 [100%]
+
+- generated xml file: C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ05_Илья\business-metrics-analyzer1\docs\database\test_results.xml -
+============================= 22 passed in 6.27s ==============================

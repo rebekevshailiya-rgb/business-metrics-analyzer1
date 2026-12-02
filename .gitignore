@@ -15,3 +15,6 @@ __pycache__/
 *.xlsx
 *.csv
 .DS_Store
+*.db
+*.db-*
+.pytest_cache/

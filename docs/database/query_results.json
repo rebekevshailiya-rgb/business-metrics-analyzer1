@@ -1,0 +1,43 @@
+{
+  "period": "2026-01",
+  "sales_count": 69,
+  "revenue": "2281066.90",
+  "dashboard": {
+    "total_revenue": "2281066.90",
+    "total_cost": "1563260.87",
+    "total_orders": 750,
+    "sales_records": 69,
+    "avg_check": "3041.422533333333333333333333",
+    "profitability": "31.46799552437501942621674095"
+  },
+  "join_example": [
+    [
+      4,
+      "averjan26",
+      "Средство для посуды",
+      "1681.44"
+    ],
+    [
+      7,
+      "loginov_mikhail",
+      "Чистящее средство",
+      "11435.13"
+    ],
+    [
+      8,
+      "averjan26",
+      "Деловая литература",
+      "1841.85"
+    ]
+  ],
+  "by_manager": [
+    [
+      "averjan26",
+      "1075200.19"
+    ],
+    [
+      "loginov_mikhail",
+      "1205866.71"
+    ]
+  ]
+}
