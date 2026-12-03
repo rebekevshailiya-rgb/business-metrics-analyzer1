@@ -7,3 +7,6 @@ alembic>=1.13,<2
 Faker>=24
 python-dotenv>=1
 pytest>=8
+
+# ПЗ № 6, вариант Б
+-r requirements-business.txt

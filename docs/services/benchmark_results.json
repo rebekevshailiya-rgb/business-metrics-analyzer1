@@ -1,0 +1,8 @@
+{
+  "requests": 5,
+  "mock_delay_seconds": 0.5,
+  "sequential_seconds": 2.5701273000013316,
+  "concurrent_seconds": 0.516136500009452,
+  "speedup": 4.979549595803174,
+  "method": "Один AsyncClient, кэш отключён. Сравнивается последовательное и конкурентное ожидание I/O; это не замер внешнего API."
+}

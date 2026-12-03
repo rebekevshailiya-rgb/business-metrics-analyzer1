@@ -1,0 +1,31 @@
+@base = http://127.0.0.1:8000
+
+### Проверка подключения
+GET {{base}}/health
+
+### Создание продажи (после prepare_demo менеджер 1 и товар 1 существуют)
+POST {{base}}/sales
+Content-Type: application/json
+
+{"sale_date":"2026-01-10","month":"2026-01","revenue":"1500.00","cost":"1000.00","orders_count":5,"manager_id":1,"product_id":1}
+
+### Чтение за месяц
+GET {{base}}/sales?month=2026-01&limit=10
+
+### KPI
+POST {{base}}/kpi/calculate/2026-01
+
+### Фоновый пересчёт. Скопируйте task_id из ответа в следующий запрос
+POST {{base}}/kpi/recalculate/2026-01
+
+### Статус (замените TASK_ID)
+GET {{base}}/tasks/TASK_ID
+
+### Курсы
+GET {{base}}/rates/USD/RUB
+
+### Конкурентная пачка
+POST {{base}}/rates/batch
+Content-Type: application/json
+
+{"pairs":[["USD","RUB"],["USD","EUR"]]}

@@ -1,0 +1,7 @@
+{
+  "pair": "USD/RUB",
+  "rate": "82.781655",
+  "checked_at": "2026-12-02T23:55:21.733456+00:00",
+  "source": "https://open.er-api.com/v6/latest/USD",
+  "status": "success"
+}

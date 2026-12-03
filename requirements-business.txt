@@ -1,0 +1,14 @@
+# ПЗ № 6, вариант Б. Celery и Redis этому варианту не требуются.
+SQLAlchemy>=2.0,<2.1
+alembic>=1.13,<2
+pydantic>=2,<3
+fastapi
+uvicorn
+httpx
+tenacity
+pytest>=8
+pytest-asyncio
+pytest-cov
+respx
+Faker>=24
+python-dotenv>=1

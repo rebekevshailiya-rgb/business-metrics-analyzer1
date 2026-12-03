@@ -13,9 +13,10 @@ DATABASE_URL = os.getenv('DATABASE_URL', 'sqlite:///' + (ROOT / 'business_metric
 class Base(DeclarativeBase):
     pass
 
-def make_engine(url):
+def make_engine(url, **engine_options):
     parsed = make_url(url)
     options = {'connect_args': {'check_same_thread': False}} if parsed.get_backend_name() == 'sqlite' else {}
+    options.update(engine_options)
     engine = create_engine(url, **options)
     if parsed.get_backend_name() == 'sqlite':
         @event.listens_for(engine, 'connect')

@@ -9,7 +9,7 @@ class Sale(Base):
     """Одна запись — итоги продаж одного товара у менеджера за дату."""
     __tablename__ = 'sales'
     __table_args__ = (
-        CheckConstraint('revenue >= 0', name='ck_sales_revenue'),
+        CheckConstraint('revenue > 0', name='ck_sales_revenue'),
         CheckConstraint('cost >= 0', name='ck_sales_cost'),
         CheckConstraint('orders_count > 0', name='ck_sales_orders'),
         Index('ix_sales_date', 'sale_date'),
@@ -22,6 +22,7 @@ class Sale(Base):
     orders_count: Mapped[int] = mapped_column(default=1)
     manager_id: Mapped[int] = mapped_column(ForeignKey('users.id', ondelete='RESTRICT'))
     product_id: Mapped[int] = mapped_column(ForeignKey('products.id', ondelete='RESTRICT'))
+    import_batch_id: Mapped[int | None] = mapped_column(ForeignKey('import_batches.id', ondelete='RESTRICT'), nullable=True)
     manager: Mapped['User'] = relationship(back_populates='sales')
     product: Mapped['Product'] = relationship(back_populates='sales')
 

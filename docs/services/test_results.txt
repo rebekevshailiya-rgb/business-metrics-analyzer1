@@ -1,0 +1,153 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ06_Логинов\business-metrics-analyzer\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ06_Илья\business-metrics-analyzer1
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, Faker-40.69.0, asyncio-1.5.0, cov-7.1.0, respx-0.23.1
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 83 items
+
+tests/test_api.py::test_api_crud_sales_and_http_errors PASSED            [  1%]
+tests/test_api.py::test_api_product_manager_and_kpi_crud PASSED          [  2%]
+tests/test_api.py::test_api_import_calculate_and_background_status PASSED [  3%]
+tests/test_api.py::test_api_external_rates_and_partial_results PASSED    [  4%]
+tests/test_async_rates.py::test_async_retry_and_batch_partial_failure PASSED [  6%]
+tests/test_async_rates.py::test_batch_really_overlaps_io PASSED          [  7%]
+tests/test_async_rates.py::test_async_failure_after_three_attempts PASSED [  8%]
+tests/test_async_rates.py::test_batch_limits PASSED                      [  9%]
+tests/test_background_tasks.py::test_background_task_transient_retry PASSED [ 10%]
+tests/test_background_tasks.py::test_background_failure_is_visible[error0-1] PASSED [ 12%]
+tests/test_background_tasks.py::test_background_failure_is_visible[error1-3] PASSED [ 13%]
+tests/test_background_tasks.py::test_background_failure_is_visible[error2-1] PASSED [ 14%]
+tests/test_background_tasks.py::test_background_failure_is_visible[error3-1] PASSED [ 15%]
+tests/test_background_tasks.py::test_task_store_bounded_and_returns_copies PASSED [ 16%]
+tests/test_import_service.py::test_import_replay_and_changed_payload PASSED [ 18%]
+tests/test_import_service.py::test_import_rolls_back_all_rows_and_batch PASSED [ 19%]
+tests/test_import_service.py::test_import_order_and_decimal_format_are_canonical PASSED [ 20%]
+tests/test_integrity.py::test_checks[revenue-value0] PASSED              [ 21%]
+tests/test_integrity.py::test_checks[cost-value1] PASSED                 [ 22%]
+tests/test_integrity.py::test_checks[orders_count-0] PASSED              [ 24%]
+tests/test_integrity.py::test_foreign_key_is_active PASSED               [ 25%]
+tests/test_integrity.py::test_unique_username PASSED                     [ 26%]
+tests/test_kpi_service.py::test_kpi_calculation_and_upsert PASSED        [ 27%]
+tests/test_kpi_service.py::test_kpi_empty_period_zero PASSED             [ 28%]
+tests/test_kpi_service.py::test_kpi_crud_conflict_and_negative_rules PASSED [ 30%]
+tests/test_migration_business_rules.py::test_strict_constraint_is_applied_and_reversible PASSED [ 31%]
+tests/test_migrations.py::test_upgrade_downgrade_and_metadata PASSED     [ 32%]
+tests/test_product_manager_service.py::test_product_crud_and_references PASSED [ 33%]
+tests/test_product_manager_service.py::test_manager_crud_duplicate_and_br07 PASSED [ 34%]
+tests/test_queries.py::test_month_filter_and_order PASSED                [ 36%]
+tests/test_queries.py::test_revenue PASSED                               [ 37%]
+tests/test_queries.py::test_join PASSED                                  [ 38%]
+tests/test_queries.py::test_dashboard_weighted_average PASSED            [ 39%]
+tests/test_queries.py::test_grouped_revenue PASSED                       [ 40%]
+tests/test_queries.py::test_empty_period PASSED                          [ 42%]
+tests/test_queries.py::test_december_bounds PASSED                       [ 43%]
+tests/test_queries.py::test_bad_period[2026-00] PASSED                   [ 44%]
+tests/test_queries.py::test_bad_period[2026-13] PASSED                   [ 45%]
+tests/test_queries.py::test_bad_period[2026-1] PASSED                    [ 46%]
+tests/test_queries.py::test_bad_period[\u044f\u043d\u0432\u0430\u0440\u044c] PASSED [ 48%]
+tests/test_queries.py::test_bad_period[2026-01-01] PASSED                [ 49%]
+tests/test_rate_client.py::test_rate_success_cache_and_same_currency PASSED [ 50%]
+tests/test_rate_client.py::test_rate_transport_retry_then_success PASSED [ 51%]
+tests/test_rate_client.py::test_rate_retry_exhausted PASSED              [ 53%]
+tests/test_rate_client.py::test_client_errors_are_not_retried[400] PASSED [ 54%]
+tests/test_rate_client.py::test_client_errors_are_not_retried[404] PASSED [ 55%]
+tests/test_rate_client.py::test_client_errors_are_not_retried[429] PASSED [ 56%]
+tests/test_rate_client.py::test_invalid_external_payload[body0] PASSED   [ 57%]
+tests/test_rate_client.py::test_invalid_external_payload[body1] PASSED   [ 59%]
+tests/test_rate_client.py::test_invalid_external_payload[body2] PASSED   [ 60%]
+tests/test_rate_client.py::test_invalid_external_payload[body3] PASSED   [ 61%]
+tests/test_rate_client.py::test_invalid_external_payload[body4] PASSED   [ 62%]
+tests/test_rate_client.py::test_invalid_external_payload[body5] PASSED   [ 63%]
+tests/test_rate_client.py::test_invalid_external_payload[body6] PASSED   [ 65%]
+tests/test_rate_client.py::test_invalid_external_payload[body7] PASSED   [ 66%]
+tests/test_rate_client.py::test_invalid_json PASSED                      [ 67%]
+tests/test_rate_client.py::test_currency_validation PASSED               [ 68%]
+tests/test_sale_service.py::test_unit_service_without_database PASSED    [ 69%]
+tests/test_sale_service.py::test_input_validation[revenue-0] PASSED      [ 71%]
+tests/test_sale_service.py::test_input_validation[revenue--1] PASSED     [ 72%]
+tests/test_sale_service.py::test_input_validation[cost--1] PASSED        [ 73%]
+tests/test_sale_service.py::test_input_validation[orders_count-0] PASSED [ 74%]
+tests/test_sale_service.py::test_input_validation[orders_count-True] PASSED [ 75%]
+tests/test_sale_service.py::test_input_validation[month-2026-1] PASSED   [ 77%]
+tests/test_sale_service.py::test_input_validation[month-2026-02] PASSED  [ 78%]
+tests/test_sale_service.py::test_input_validation[revenue-NaN] PASSED    [ 79%]
+tests/test_sale_service.py::test_input_validation[revenue-1.001] PASSED  [ 80%]
+tests/test_sale_service.py::test_input_validation[product_id-0] PASSED   [ 81%]
+tests/test_sale_service.py::test_update_rejects_explicit_null[revenue] PASSED [ 83%]
+tests/test_sale_service.py::test_update_rejects_explicit_null[cost] PASSED [ 84%]
+tests/test_sale_service.py::test_update_rejects_explicit_null[orders_count] PASSED [ 85%]
+tests/test_sale_service.py::test_create_update_delete_in_database PASSED [ 86%]
+tests/test_sale_service.py::test_missing_reference[product_id] PASSED    [ 87%]
+tests/test_sale_service.py::test_missing_reference[manager_id] PASSED    [ 89%]
+tests/test_sale_service.py::test_domain_rule_and_update_use_final_state PASSED [ 90%]
+tests/test_sale_service.py::test_service_rejects_invalid_month PASSED    [ 91%]
+tests/test_seed.py::test_seed_counts PASSED                              [ 92%]
+tests/test_seed.py::test_seed_reproducible_after_reset PASSED            [ 93%]
+tests/test_seed.py::test_repeat_requires_explicit_reset PASSED           [ 95%]
+tests/test_seed.py::test_sales_belong_to_managers PASSED                 [ 96%]
+tests/test_uow.py::test_uow_rolls_back_flushed_changes PASSED            [ 97%]
+tests/test_uow.py::test_uow_rollback_on_commit_failure_and_reuse PASSED  [ 98%]
+tests/test_uow.py::test_uow_nested_guard PASSED                          [100%]
+
+============================== warnings summary ===============================
+..\..\ПЗ06_Логинов\business-metrics-analyzer\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ06_Логинов\business-metrics-analyzer\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\Михаил\Documents\ChatGPT\ИВИН\outputs\ПЗ06_Илья\business-metrics-analyzer1\docs\services\test_results.xml -
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.12.14-final-0 _______________
+
+Name                                         Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------
+src\__init__.py                                  0      0   100%
+src\analytics.py                                 4      4     0%   1-4
+src\api\__init__.py                              0      0   100%
+src\api\main.py                                139      1    99%   55
+src\config.py                                    1      1     0%   1
+src\database.py                                 25      0   100%
+src\domain\__init__.py                           0      0   100%
+src\domain\exceptions.py                        11      0   100%
+src\domain\rules.py                             30      4    87%   20, 32, 34, 36
+src\infrastructure\__init__.py                   0      0   100%
+src\infrastructure\external\__init__.py          0      0   100%
+src\infrastructure\external\rate_client.py     106      2    98%   54, 89
+src\models\__init__.py                           9      0   100%
+src\models\import_batch.py                      11      0   100%
+src\models\kpi.py                               15      0   100%
+src\models\metric_setting.py                    11      0   100%
+src\models\product.py                           20      0   100%
+src\models\report.py                            14      0   100%
+src\models\sale.py                              22      0   100%
+src\models\user.py                              21      0   100%
+src\queries.py                                  33      0   100%
+src\repositories\__init__.py                     0      0   100%
+src\repositories\base.py                        19      0   100%
+src\repositories\import_batch.py                 7      0   100%
+src\repositories\kpi.py                         26      3    88%   17-19
+src\repositories\manager.py                     16      3    81%   19-21
+src\repositories\product.py                      6      0   100%
+src\repositories\sale.py                        18      0   100%
+src\schemas\__init__.py                          0      0   100%
+src\schemas\common.py                           26      3    88%   22, 33-34
+src\schemas\kpi.py                              17      0   100%
+src\schemas\manager.py                          10      0   100%
+src\schemas\product.py                          14      0   100%
+src\schemas\sale.py                             38      1    97%   49
+src\services\__init__.py                         0      0   100%
+src\services\import_service.py                  29      0   100%
+src\services\kpi_service.py                     51      0   100%
+src\services\manager_service.py                 38      0   100%
+src\services\product_service.py                 46      0   100%
+src\services\sale_service.py                    57      0   100%
+src\uow.py                                      43      0   100%
+src\worker\__init__.py                           0      0   100%
+src\worker\tasks.py                             58      0   100%
+--------------------------------------------------------------------------
+TOTAL                                          991     22    98%
+Coverage JSON written to file docs/services/coverage.json
+======================= 83 passed, 1 warning in 11.38s ========================

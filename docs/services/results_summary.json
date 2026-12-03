@@ -1,0 +1,179 @@
+{
+  "tests": 83,
+  "failures": 0,
+  "errors": 0,
+  "coverage_percent": 97.78002018163471,
+  "covered_lines": 969,
+  "statements": 991,
+  "variant": "Б",
+  "python": "3.12.14",
+  "http_demo": {
+    "tested_at": "2026-12-02T23:55:19.185948+00:00",
+    "transport": "Real Uvicorn HTTP on 127.0.0.1",
+    "variant": "Б",
+    "seed": {
+      "roles": 5,
+      "categories": 5,
+      "users": 10,
+      "products": 20,
+      "sales": 500,
+      "metric_settings": 4,
+      "kpi": 18,
+      "reports": 2
+    },
+    "checks": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/sales",
+        "status": 201
+      },
+      {
+        "method": "GET",
+        "path": "/sales/501",
+        "status": 200
+      },
+      {
+        "method": "PUT",
+        "path": "/sales/501",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/sales",
+        "status": 422
+      },
+      {
+        "method": "DELETE",
+        "path": "/managers/1",
+        "status": 409
+      },
+      {
+        "method": "DELETE",
+        "path": "/sales/501",
+        "status": 204
+      },
+      {
+        "method": "GET",
+        "path": "/sales/501",
+        "status": 404
+      },
+      {
+        "method": "POST",
+        "path": "/products",
+        "status": 201
+      },
+      {
+        "method": "PUT",
+        "path": "/products/21",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/products/21",
+        "status": 204
+      },
+      {
+        "method": "POST",
+        "path": "/managers",
+        "status": 201
+      },
+      {
+        "method": "PUT",
+        "path": "/managers/11",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/managers/11",
+        "status": 204
+      },
+      {
+        "method": "POST",
+        "path": "/kpi",
+        "status": 201
+      },
+      {
+        "method": "PUT",
+        "path": "/kpi/19",
+        "status": 200
+      },
+      {
+        "method": "DELETE",
+        "path": "/kpi/19",
+        "status": 204
+      },
+      {
+        "method": "POST",
+        "path": "/kpi/calculate/2026-01",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/kpi/calculate/2026-01",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/kpi/recalculate/2026-01",
+        "status": 202
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/56271599-b737-460a-ae2a-c39cea9f8027",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "path": "/tasks/56271599-b737-460a-ae2a-c39cea9f8027",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/sales/import",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/sales/import",
+        "status": 200
+      }
+    ],
+    "kpi": {
+      "revenue": "2281066.90",
+      "cost": "1563260.87",
+      "avg_check": "3041.42",
+      "profitability": "31.47"
+    },
+    "task": {
+      "task_id": "56271599-b737-460a-ae2a-c39cea9f8027",
+      "month": "2026-01",
+      "status": "SUCCESS",
+      "attempts": 1,
+      "result": {
+        "revenue": "2281066.90",
+        "cost": "1563260.87",
+        "avg_check": "3041.42",
+        "profitability": "31.47"
+      },
+      "error": null
+    },
+    "import_replay": {
+      "period": "2027-02",
+      "rows": 1,
+      "replayed": true
+    }
+  },
+  "benchmark": {
+    "requests": 5,
+    "mock_delay_seconds": 0.5,
+    "sequential_seconds": 2.5701273000013316,
+    "concurrent_seconds": 0.516136500009452,
+    "speedup": 4.979549595803174,
+    "method": "Один AsyncClient, кэш отключён. Сравнивается последовательное и конкурентное ожидание I/O; это не замер внешнего API."
+  }
+}
