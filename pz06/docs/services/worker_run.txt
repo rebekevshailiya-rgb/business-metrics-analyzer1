@@ -1,0 +1,3 @@
+Celery solo, memory://, SQLite. Два запуска, после каждого 4 KPI.
+7c2718d1-1e0c-4f3e-ab37-b1d8b4f2168e {'status': 'SUCCESS', 'result': {'revenue': '1000.00', 'cost': '600.00', 'profitability': '40.00', 'avg_check': '200.00'}}
+5e1d3926-ca18-41c6-bb6f-d5f580ca525a {'status': 'SUCCESS', 'result': {'revenue': '1000.00', 'cost': '600.00', 'profitability': '40.00', 'avg_check': '200.00'}}
