@@ -1,0 +1,13 @@
+SQLAlchemy>=2.0,<2.2
+alembic
+pydantic>=2
+fastapi
+uvicorn
+httpx
+tenacity
+pytest
+pytest-asyncio
+pytest-cov
+respx
+faker
+python-dotenv

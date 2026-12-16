@@ -1,0 +1,11 @@
+.env
+*.db
+__pycache__/
+.pytest_cache/
+.venv/
+output/
+.coverage
+htmlcov/
+
+celerybeat-schedule*
+*.db-*

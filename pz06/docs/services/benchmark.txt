@@ -1,0 +1,4 @@
+5 mock requests, 0.5 s each
+Sequential: 2.564 s
+Concurrent: 0.501 s
+Speedup: 5.12x

@@ -1,0 +1,45 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+    command: redis-server --appendonly yes
+    volumes: [redis-data:/data]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 10
+  init:
+    build:
+      context: .
+      dockerfile: Dockerfile.variant_a
+    command: python -m alembic upgrade head
+    environment: &env
+      DATABASE_URL: sqlite:////data/business_metrics.db
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes: [db-data:/data]
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.variant_a
+    command: python -m uvicorn src.api.main_variant_a:app --host 0.0.0.0 --port 8000
+    environment: *env
+    volumes: [db-data:/data]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.variant_a
+    command: celery -A src.worker.celery_app:celery_app worker --loglevel=info --concurrency=1
+    environment: *env
+    volumes: [db-data:/data]
+    depends_on:
+      init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+volumes:
+  redis-data:
+  db-data:
